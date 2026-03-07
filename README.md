@@ -48,3 +48,23 @@ El hub permite alternar entre:
 
 ---
 Desarrollado para el ecosistema Solana. ðŸš€
+
+## Estrategia Cuantitativa
+
+Nuevos endpoints:
+- `GET /api/v1/strategy/step2` (preprocesamiento, clasificación, tokenomics y ADF maxlag=5)
+- `GET /api/v1/strategy/full` (pasos 1, 2, 2.1, 2.2 y 3 de mean reversion)
+
+Script para exportar tablas/JSON:
+
+```bash
+python run_strategy.py --interval 4h --price-limit 240 --adf-alpha 0.05 --max-pairs 30
+```
+
+Archivos generados en `outputs/`:
+- `strategy_result.json`
+- `tokenomics_table.csv`
+- `preprocessed_assets.csv`
+- `adf_results.csv`
+- `pairs_final_df.csv`
+- `pair_timeseries_df.csv`
