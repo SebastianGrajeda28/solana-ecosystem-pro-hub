@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solana Pro Hub v3</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
     <style>
         :root { --purple: #9945FF; --green: #14F195; --bg: #050505; --card: #111; --muted: #8a8a8a; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: #fff; margin: 0; padding: 15px; font-size: 13px; }
@@ -50,6 +51,9 @@
 
         .chart-box canvas { width: 100% !important; height: 320px !important; }
         .diag { margin-top: 8px; color: #bdbdbd; font-size: 12px; }
+        .inline-tools { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+        .inline-tools select { width: auto; min-width: 180px; }
+        .inline-tools button { background: #222; border: 1px solid #333; color: #fff; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
 
         @media (max-width: 980px) {
             .grid { grid-template-columns: 1fr; }
@@ -137,6 +141,16 @@
 
             <div class="chart-box card">
                 <strong>Grafico 1: Precios del par</strong>
+                <div class="inline-tools">
+                    <label for="priceScaleMode" class="lbl" style="margin:0">Escala:</label>
+                    <select id="priceScaleMode" onchange="renderPairResult()">
+                        <option value="index100" selected>Indexado base 100 (Recomendado)</option>
+                        <option value="zscore">Z-score por activo</option>
+                        <option value="dual">Raw con doble eje Y</option>
+                        <option value="raw">Raw eje unico</option>
+                    </select>
+                    <button onclick="resetPairPriceZoom()">Reset zoom Y</button>
+                </div>
                 <canvas id="pairPriceChart"></canvas>
             </div>
 
@@ -304,6 +318,8 @@
             const priceY = series.map(r => Number(r.price_y));
             const spread = series.map(r => Number(r.spread));
             const zscore = series.map(r => Number(r.zscore));
+            const scaleMode = document.getElementById('priceScaleMode')?.value || 'index100';
+            const scaled = transformPriceSeries(priceX, priceY, scaleMode);
 
             const { mean, std } = rollingStats(spread, 20, 5);
             const upper = mean.map((m, i) => (m == null || std[i] == null) ? null : m + 2 * std[i]);
@@ -321,11 +337,46 @@
                 data: {
                     labels,
                     datasets: [
-                        { label: pairInfo.asset_x, data: priceX, borderColor: '#14F195', pointRadius: 0, tension: 0.2 },
-                        { label: pairInfo.asset_y, data: priceY, borderColor: '#9945FF', pointRadius: 0, tension: 0.2 }
+                        {
+                            label: scaleMode === 'raw' || scaleMode === 'dual' ? pairInfo.asset_x : `${pairInfo.asset_x} (${scaled.labelSuffix})`,
+                            data: scaled.x,
+                            borderColor: '#14F195',
+                            pointRadius: 0,
+                            tension: 0.2,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: scaleMode === 'raw' || scaleMode === 'dual' ? pairInfo.asset_y : `${pairInfo.asset_y} (${scaled.labelSuffix})`,
+                            data: scaled.y,
+                            borderColor: '#9945FF',
+                            pointRadius: 0,
+                            tension: 0.2,
+                            yAxisID: scaleMode === 'dual' ? 'y1' : 'y'
+                        }
                     ]
                 },
-                options: chartOpts()
+                options: {
+                    ...chartOpts(),
+                    scales: {
+                        y: { grid: { color: '#222' }, ticks: { color: '#c6c6c6' }, title: { display: true, text: scaled.yTitle, color: '#c6c6c6' } },
+                        ...(scaleMode === 'dual'
+                            ? { y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#b08cff' }, title: { display: true, text: `${pairInfo.asset_y} Raw`, color: '#b08cff' } } }
+                            : {}),
+                        x: { grid: { color: '#151515' }, ticks: { color: '#7f7f7f', maxTicksLimit: 12 } }
+                    },
+                    plugins: {
+                        ...chartOpts().plugins,
+                        zoom: {
+                            pan: { enabled: true, mode: 'y' },
+                            zoom: {
+                                wheel: { enabled: true },
+                                pinch: { enabled: true },
+                                drag: { enabled: true, backgroundColor: 'rgba(153,69,255,0.15)' },
+                                mode: 'y'
+                            }
+                        }
+                    }
+                }
             });
 
             pairSpreadChart = new Chart(document.getElementById('pairSpreadChart').getContext('2d'), {
@@ -380,6 +431,61 @@
                 },
                 plugins: { legend: { labels: { color: '#fff' } } }
             };
+        }
+
+        function transformPriceSeries(priceX, priceY, mode) {
+            if (mode === 'zscore') {
+                return {
+                    x: toZScore(priceX),
+                    y: toZScore(priceY),
+                    yTitle: 'Z-score',
+                    labelSuffix: 'Z'
+                };
+            }
+            if (mode === 'index100') {
+                return {
+                    x: toIndex100(priceX),
+                    y: toIndex100(priceY),
+                    yTitle: 'Indice base 100',
+                    labelSuffix: 'Index100'
+                };
+            }
+            if (mode === 'dual') {
+                return {
+                    x: priceX,
+                    y: priceY,
+                    yTitle: 'Raw',
+                    labelSuffix: 'Raw'
+                };
+            }
+            return {
+                x: priceX,
+                y: priceY,
+                yTitle: 'Raw',
+                labelSuffix: 'Raw'
+            };
+        }
+
+        function toIndex100(values) {
+            if (!values.length || !isFinite(values[0]) || values[0] === 0) return values;
+            const base = values[0];
+            return values.map(v => (v / base) * 100);
+        }
+
+        function toZScore(values) {
+            if (!values.length) return values;
+            const n = values.length;
+            const mean = values.reduce((a, b) => a + b, 0) / n;
+            const variance = values.reduce((a, b) => a + ((b - mean) ** 2), 0) / n;
+            const std = Math.sqrt(variance);
+            if (!isFinite(std) || std === 0) return values.map(() => 0);
+            return values.map(v => (v - mean) / std);
+        }
+
+        function resetPairPriceZoom() {
+            if (pairPriceChart && typeof pairPriceChart.resetZoom === 'function') {
+                pairPriceChart.resetZoom();
+            }
         }
 
         function renderSectors() {
