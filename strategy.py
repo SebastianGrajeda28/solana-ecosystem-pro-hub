@@ -20,6 +20,83 @@ class StrategyConfig:
     max_pairs: int = 30
 
 
+def _resolve_event_index(event: Dict[str, Any], series_len: int) -> Optional[int]:
+    idx = event.get("idx")
+    if isinstance(idx, int) and 0 <= idx < series_len:
+        return idx
+    return None
+
+
+def _apply_corporate_actions(series: pd.Series, actions: Optional[List[Dict[str, Any]]]) -> pd.Series:
+    if not actions:
+        return series
+    s = series.copy()
+    for event in sorted(actions, key=lambda x: int(x.get("idx", 10**9))):
+        idx = _resolve_event_index(event, len(s))
+        if idx is None or idx <= 0:
+            continue
+        etype = str(event.get("type", "")).lower()
+        if etype == "split":
+            ratio = float(event.get("ratio", 0) or 0)
+            if ratio > 0:
+                # Back-adjust all data before split to maintain continuity.
+                s.iloc[:idx] = s.iloc[:idx] / ratio
+        elif etype == "dividend":
+            amount = float(event.get("amount", 0) or 0)
+            p_ex = float(s.iloc[idx]) if pd.notna(s.iloc[idx]) else 0.0
+            if p_ex > 0 and amount > 0 and p_ex > amount:
+                factor = (p_ex - amount) / p_ex
+                s.iloc[:idx] = s.iloc[:idx] * factor
+    return s
+
+
+def _apply_rollovers(series: pd.Series, rollovers: Optional[List[Dict[str, Any]]]) -> pd.Series:
+    if not rollovers:
+        return series
+    s = series.copy()
+    for event in sorted(rollovers, key=lambda x: int(x.get("idx", 10**9))):
+        idx = _resolve_event_index(event, len(s))
+        if idx is None or idx <= 0:
+            continue
+        old_last = float(s.iloc[idx - 1]) if pd.notna(s.iloc[idx - 1]) else 0.0
+        new_first = float(s.iloc[idx]) if pd.notna(s.iloc[idx]) else 0.0
+        if old_last <= 0 or new_first <= 0:
+            continue
+        method = str(event.get("method", "difference")).lower()
+        if method == "ratio":
+            ratio = old_last / new_first
+            s.iloc[idx:] = s.iloc[idx:] * ratio
+        else:
+            diff = old_last - new_first
+            s.iloc[idx:] = s.iloc[idx:] + diff
+    return s
+
+
+def clean_price_series(
+    values: List[Any],
+    corporate_actions: Optional[List[Dict[str, Any]]] = None,
+    rollovers: Optional[List[Dict[str, Any]]] = None,
+) -> Tuple[pd.Series, Dict[str, int]]:
+    s = pd.Series(values, dtype=float).replace([np.inf, -np.inf], np.nan)
+    non_positive_count = int((s <= 0).sum(skipna=True))
+    s = s.mask(s <= 0, np.nan)
+    missing_before_fill = int(s.isna().sum())
+    # Fill isolated gaps introduced by bad ticks; keep chronology.
+    s = s.interpolate(method="linear", limit_direction="both").ffill().bfill()
+
+    s = _apply_corporate_actions(s, corporate_actions)
+    s = _apply_rollovers(s, rollovers)
+    s = s.replace([np.inf, -np.inf], np.nan).dropna()
+
+    stats = {
+        "non_positive_prices_fixed": non_positive_count,
+        "missing_prices_filled": missing_before_fill,
+        "corporate_actions_applied": len(corporate_actions or []),
+        "rollovers_applied": len(rollovers or []),
+    }
+    return s, stats
+
+
 def _safe_float(value: Any) -> float:
     try:
         return float(value)
@@ -84,11 +161,15 @@ def _movement_classification(returns_5: float, volatility_20: float) -> str:
 def preprocess_assets(tokens: List[Dict[str, Any]], interval: str) -> pd.DataFrame:
     rows: List[Dict[str, Any]] = []
     for token in tokens:
-        prices = token.get("binance", {}).get(interval, []) or []
-        if len(prices) < 30:
+        raw_prices = token.get("binance", {}).get(interval, []) or []
+        if len(raw_prices) < 30:
             continue
 
-        s = pd.Series(prices, dtype=float).replace([np.inf, -np.inf], np.nan).dropna()
+        s, clean_stats = clean_price_series(
+            raw_prices,
+            corporate_actions=token.get("corporate_actions"),
+            rollovers=token.get("rollovers"),
+        )
         if len(s) < 30:
             continue
 
@@ -112,6 +193,10 @@ def preprocess_assets(tokens: List[Dict[str, Any]], interval: str) -> pd.DataFra
                 "volatility_20": vol_20,
                 "momentum_20": momentum_20,
                 "movement_class": _movement_classification(returns_5, vol_20),
+                "non_positive_prices_fixed": clean_stats["non_positive_prices_fixed"],
+                "missing_prices_filled": clean_stats["missing_prices_filled"],
+                "corporate_actions_applied": clean_stats["corporate_actions_applied"],
+                "rollovers_applied": clean_stats["rollovers_applied"],
             }
         )
 
@@ -124,8 +209,12 @@ def preprocess_assets(tokens: List[Dict[str, Any]], interval: str) -> pd.DataFra
 def run_adf_on_assets(tokens: List[Dict[str, Any]], interval: str, alpha: float = 0.05, maxlag: int = 5) -> pd.DataFrame:
     rows: List[Dict[str, Any]] = []
     for token in tokens:
-        prices = token.get("binance", {}).get(interval, []) or []
-        s = pd.Series(prices, dtype=float).replace([np.inf, -np.inf], np.nan).dropna()
+        raw_prices = token.get("binance", {}).get(interval, []) or []
+        s, clean_stats = clean_price_series(
+            raw_prices,
+            corporate_actions=token.get("corporate_actions"),
+            rollovers=token.get("rollovers"),
+        )
         if len(s) < 30:
             continue
 
@@ -149,6 +238,10 @@ def run_adf_on_assets(tokens: List[Dict[str, Any]], interval: str, alpha: float 
                 "n_obs": int(n_obs),
                 "icbest": float(icbest) if pd.notna(icbest) else None,
                 "adf_pass": bool(pvalue < alpha),
+                "non_positive_prices_fixed": clean_stats["non_positive_prices_fixed"],
+                "missing_prices_filled": clean_stats["missing_prices_filled"],
+                "corporate_actions_applied": clean_stats["corporate_actions_applied"],
+                "rollovers_applied": clean_stats["rollovers_applied"],
             }
         )
 
@@ -299,10 +392,26 @@ def evaluate_mean_reversion(
     tested_count = 0
     coint_pass_count = 0
     half_life_pass_count = 0
+    non_positive_fixed_total = 0
+    missing_filled_total = 0
+    corp_actions_total = 0
+    rollovers_total = 0
 
     for sector, x_symbol, y_symbol in candidates:
-        x_prices = pd.Series(by_symbol[x_symbol].get("binance", {}).get(cfg.interval, []), dtype=float).dropna()
-        y_prices = pd.Series(by_symbol[y_symbol].get("binance", {}).get(cfg.interval, []), dtype=float).dropna()
+        x_prices, x_stats = clean_price_series(
+            by_symbol[x_symbol].get("binance", {}).get(cfg.interval, []),
+            corporate_actions=by_symbol[x_symbol].get("corporate_actions"),
+            rollovers=by_symbol[x_symbol].get("rollovers"),
+        )
+        y_prices, y_stats = clean_price_series(
+            by_symbol[y_symbol].get("binance", {}).get(cfg.interval, []),
+            corporate_actions=by_symbol[y_symbol].get("corporate_actions"),
+            rollovers=by_symbol[y_symbol].get("rollovers"),
+        )
+        non_positive_fixed_total += x_stats["non_positive_prices_fixed"] + y_stats["non_positive_prices_fixed"]
+        missing_filled_total += x_stats["missing_prices_filled"] + y_stats["missing_prices_filled"]
+        corp_actions_total += x_stats["corporate_actions_applied"] + y_stats["corporate_actions_applied"]
+        rollovers_total += x_stats["rollovers_applied"] + y_stats["rollovers_applied"]
 
         n = min(len(x_prices), len(y_prices))
         if n < cfg.min_points:
@@ -399,5 +508,11 @@ def evaluate_mean_reversion(
         "pairs_with_valid_half_life": int(half_life_pass_count),
         "pairs_after_filters": int(len(pairs_df)),
         "selection_mode": "non_stationary_only" if len(non_stationary_symbols) >= 2 else "fallback_all_tested_assets",
+        "cleaning": {
+            "non_positive_prices_fixed_total": int(non_positive_fixed_total),
+            "missing_prices_filled_total": int(missing_filled_total),
+            "corporate_actions_applied_total": int(corp_actions_total),
+            "rollovers_applied_total": int(rollovers_total),
+        },
     }
     return pairs_df, timeseries_df, diagnostics
