@@ -28,23 +28,33 @@ Una infraestructura robusta de datos y analítica en tiempo real para el ecosist
 ### Requisitos previos
 - Docker y Docker Compose instalados.
 
-### Pasos
-1. Clonar el repositorio:
+### Desarrollo (con hot reload automático)
+1. **Primera vez o después de cambios grandes:**
    ```bash
-   git clone https://github.com/TU_USUARIO/solana-pro-hub.git
-   cd solana-pro-hub
+   # Windows: doble clic en dev.bat o en PowerShell:
+   .\dev.ps1
+
+   # O manualmente:
+   docker-compose down
+   docker-compose build --no-cache
+   docker-compose up
    ```
-2. Levantar el servicio:
-   ```bash
-   docker-compose up --build
-   ```
-3. Acceder al dashboard:
-   Abrir `http://localhost:8000` en tu navegador.
+2. Los cambios en `frontend/` se reflejan automáticamente en el navegador.
+3. Dashboard: **http://localhost:3000** · API: **http://localhost:8000**
+
+### Producción
+```bash
+docker-compose -f docker-compose.yml build
+docker-compose up -d
+```
 
 ## 📊 Visualización de Datos
 El hub permite alternar entre:
 - **Binance Technical:** Velas de alta precisión para análisis de corto/mediano plazo.
 - **CoinGecko 7D Trend:** Tendencia semanal con métricas de Capitalización de Mercado y Volumen.
+
+## 📚 Documentación
+Documentación detallada en [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md): pipeline, API, formato numérico, localhost y Docker.
 
 ---
 Desarrollado para el ecosistema Solana. 🚀

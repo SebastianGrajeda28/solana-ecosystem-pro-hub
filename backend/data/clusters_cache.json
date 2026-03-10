@@ -1,0 +1,829 @@
+{
+"method": "DBSCAN",
+"eps": 0.5,
+"min_samples": 3,
+"n_clusters": 4,
+"n_noise": 14,
+"total_tokens": 100,
+"clusters": [
+{
+"id": 0,
+"size": 72,
+"avg_mcap": 552372305.0,
+"tokens": [
+{
+"name": "Bitcoin",
+"symbol": "BTC",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 1382658344382.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Ethereum",
+"symbol": "ETH",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 243471536925.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Tether",
+"symbol": "USDT",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 189384996148.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "USDC",
+"symbol": "USDC",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 78204719164.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Avalanche",
+"symbol": "AVAX",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 4329020856.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Wrapped Bitcoin",
+"symbol": "WBTC",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 8198592327.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Chainlink",
+"symbol": "LINK",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 8939278183.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Coinbase Wrapped BTC",
+"symbol": "CBBTC",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 6130306869.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Ethena USDe",
+"symbol": "USDE",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 5924593400.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "USD1",
+"symbol": "USD1",
+"mcap": 1653844729.25,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 4603542885.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Ethena Staked USDe",
+"symbol": "SUSDE",
+"mcap": 1653844729.25,
+"vol": 19662820.0,
+"tvl": 0.0,
+"fdv": 3510056380.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "World Liberty Financial",
+"symbol": "WLFI",
+"mcap": 1653844729.25,
+"vol": 61267678.0,
+"tvl": 0.0,
+"fdv": 10066000964.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Global Dollar",
+"symbol": "USDG",
+"mcap": 1653844729.25,
+"vol": 42141922.0,
+"tvl": 0.0,
+"fdv": 1702611690.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "syrupUSDC",
+"symbol": "SYRUPUSDC",
+"mcap": 1584271077.0,
+"vol": 2693402.0,
+"tvl": 0.0,
+"fdv": 1584271077.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Ondo US Dollar Yield",
+"symbol": "USDY",
+"mcap": 1271972818.0,
+"vol": 2445145.0,
+"tvl": 0.0,
+"fdv": 1271972818.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Pump.fun",
+"symbol": "PUMP",
+"mcap": 1159342936.0,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 1964966782.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Jito Staked SOL",
+"symbol": "JITOSOL",
+"mcap": 1093562844.0,
+"vol": 11265942.0,
+"tvl": 0.0,
+"fdv": 1093562844.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "USDtb",
+"symbol": "USDTB",
+"mcap": 834904649.0,
+"vol": 1768693.0,
+"tvl": 0.0,
+"fdv": 834904649.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Binance Staked SOL",
+"symbol": "BNSOL",
+"mcap": 769199448.0,
+"vol": 714227.0,
+"tvl": 0.0,
+"fdv": 769199448.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Lombard Staked BTC",
+"symbol": "LBTC",
+"mcap": 725339972.0,
+"vol": 7277494.0,
+"tvl": 0.0,
+"fdv": 725339972.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Official Trump",
+"symbol": "TRUMP",
+"mcap": 673315159.0,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 2895994033.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Beldex",
+"symbol": "BDX",
+"mcap": 608397209.0,
+"vol": 11442685.0,
+"tvl": 0.0,
+"fdv": 794793076.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "EURC",
+"symbol": "EURC",
+"mcap": 457560511.0,
+"vol": 55901615.0,
+"tvl": 0.0,
+"fdv": 457560511.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Pudgy Penguins",
+"symbol": "PENGU",
+"mcap": 442491894.0,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 561550125.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Solv Protocol BTC",
+"symbol": "SOLVBTC",
+"mcap": 438218940.0,
+"vol": 1098359.0,
+"tvl": 0.0,
+"fdv": 438218940.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Virtuals Protocol",
+"symbol": "VIRTUAL",
+"mcap": 435808870.0,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 664037119.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "tBTC",
+"symbol": "TBTC",
+"mcap": 395087905.0,
+"vol": 5002772.0,
+"tvl": 0.0,
+"fdv": 395087905.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "pippin",
+"symbol": "PIPPIN",
+"mcap": 376062146.0,
+"vol": 24608464.0,
+"tvl": 0.0,
+"fdv": 376062146.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "USX",
+"symbol": "USX",
+"mcap": 361961852.0,
+"vol": 3113414.0,
+"tvl": 0.0,
+"fdv": 361961852.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Jupiter Staked SOL",
+"symbol": "JUPSOL",
+"mcap": 361722468.0,
+"vol": 2246289.0,
+"tvl": 0.0,
+"fdv": 361722468.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Hastra Wrapped YLDS",
+"symbol": "WYLDS",
+"mcap": 320611958.0,
+"vol": 1241164.0,
+"tvl": 0.0,
+"fdv": 320614849.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "PRIME",
+"symbol": "PRIME",
+"mcap": 316286675.0,
+"vol": 414158.0,
+"tvl": 0.0,
+"fdv": 316094387.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "SPX6900",
+"symbol": "SPX",
+"mcap": 286906334.0,
+"vol": 9065727.0,
+"tvl": 0.0,
+"fdv": 286906334.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Olympus",
+"symbol": "OHM",
+"mcap": 269057031.0,
+"vol": 337987.0,
+"tvl": 0.0,
+"fdv": 342026910.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Marinade Staked SOL",
+"symbol": "MSOL",
+"mcap": 243482025.0,
+"vol": 1211219.0,
+"tvl": 0.0,
+"fdv": 243482025.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "AUSD",
+"symbol": "AUSD",
+"mcap": 216561701.0,
+"vol": 48355260.0,
+"tvl": 0.0,
+"fdv": 216561701.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Helium",
+"symbol": "HNT",
+"mcap": 213935597.0,
+"vol": 3614123.0,
+"tvl": 0.0,
+"fdv": 256050182.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Starknet",
+"symbol": "STRK",
+"mcap": 213668613.0,
+"vol": 30093202.0,
+"tvl": 0.0,
+"fdv": 389316433.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Gate Wrapped BTC",
+"symbol": "GTBTC",
+"mcap": 206277765.0,
+"vol": 279988.0,
+"tvl": 0.0,
+"fdv": 206277765.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Zebec Network",
+"symbol": "ZBCN",
+"mcap": 202620580.0,
+"vol": 6591929.0,
+"tvl": 0.0,
+"fdv": 206852677.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Wrapped ApeCoin",
+"symbol": "WAPE",
+"mcap": 188686792.0,
+"vol": 113103.0,
+"tvl": 0.0,
+"fdv": 188686792.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "The9bit",
+"symbol": "9BIT",
+"mcap": 180606774.0,
+"vol": 5287631.0,
+"tvl": 0.0,
+"fdv": 220252176.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Grass",
+"symbol": "GRASS",
+"mcap": 179266371.0,
+"vol": 20090966.0,
+"tvl": 0.0,
+"fdv": 330625338.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "dogwifhat",
+"symbol": "WIF",
+"mcap": 174707473.0,
+"vol": 74752125.0,
+"tvl": 0.0,
+"fdv": 174707473.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Fluid",
+"symbol": "FLUID",
+"mcap": 169957137.0,
+"vol": 3225963.0,
+"tvl": 0.0,
+"fdv": 216416188.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "GALA",
+"symbol": "GALA",
+"mcap": 160563544.0,
+"vol": 28628053.0,
+"tvl": 0.0,
+"fdv": 160563544.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Seeker",
+"symbol": "SKR",
+"mcap": 149796885.0,
+"vol": 13485996.0,
+"tvl": 0.0,
+"fdv": 256000574.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Fartcoin",
+"symbol": "FARTCOIN",
+"mcap": 149289579.0,
+"vol": 38226962.0,
+"tvl": 0.0,
+"fdv": 149289579.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "PayFi Strategy Token USDC",
+"symbol": "PSTUSDC",
+"mcap": 146984677.0,
+"vol": 242289.0,
+"tvl": 0.0,
+"fdv": 146984677.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Basic Attention",
+"symbol": "BAT",
+"mcap": 144407951.0,
+"vol": 12561697.0,
+"tvl": 0.0,
+"fdv": 144820723.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Onchain Yield Coin",
+"symbol": "ONYC",
+"mcap": 128271873.0,
+"vol": 908794.0,
+"tvl": 0.0,
+"fdv": 128272000.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Universal BTC",
+"symbol": "UNIBTC",
+"mcap": 125378420.0,
+"vol": 152132.0,
+"tvl": 0.0,
+"fdv": 125378420.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "CASH",
+"symbol": "CASH",
+"mcap": 119168820.0,
+"vol": 20222570.0,
+"tvl": 0.06669221993537365,
+"fdv": 119168820.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Comedian",
+"symbol": "BAN",
+"mcap": 116595929.0,
+"vol": 5816483.0,
+"tvl": 0.0,
+"fdv": 116595929.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Phantom Staked SOL",
+"symbol": "PSOL",
+"mcap": 115274429.0,
+"vol": 103809.0,
+"tvl": 0.0,
+"fdv": 115274429.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Bybit Staked SOL",
+"symbol": "BBSOL",
+"mcap": 115019059.0,
+"vol": 8535102.0,
+"tvl": 0.0,
+"fdv": 115019059.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Frax USD",
+"symbol": "FRXUSD",
+"mcap": 114775385.0,
+"vol": 4646913.0,
+"tvl": 0.0,
+"fdv": 114884712.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Loaded Lions",
+"symbol": "LION",
+"mcap": 108767810.0,
+"vol": 842809.0,
+"tvl": 0.0,
+"fdv": 354955703.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Aethir",
+"symbol": "ATH",
+"mcap": 102334149.0,
+"vol": 15447603.0,
+"tvl": 0.0,
+"fdv": 245782425.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Melania Meme",
+"symbol": "MELANIA",
+"mcap": 102073470.0,
+"vol": 13081640.0,
+"tvl": 0.0,
+"fdv": 107163758.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "StandX DUSD",
+"symbol": "DUSD",
+"mcap": 100622745.0,
+"vol": 639239.0,
+"tvl": 0.0,
+"fdv": 100622745.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "EUR CoinVertible",
+"symbol": "EURCV",
+"mcap": 96632445.0,
+"vol": 15369142.0,
+"tvl": 0.0,
+"fdv": 96632445.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "BlazeStake Staked SOL",
+"symbol": "BSOL",
+"mcap": 88224060.0,
+"vol": 130693.0,
+"tvl": 0.0,
+"fdv": 88224060.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Brazilian Digital",
+"symbol": "BRZ",
+"mcap": 87897565.0,
+"vol": 116513.0,
+"tvl": 0.0,
+"fdv": 87897565.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Luxxcoin",
+"symbol": "LUX",
+"mcap": 84222067.0,
+"vol": 495238.0,
+"tvl": 0.0,
+"fdv": 84222067.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Circle Internet Group (Ondo Tokenized Stock)",
+"symbol": "CRCLON",
+"mcap": 83039562.0,
+"vol": 30771567.0,
+"tvl": 0.0,
+"fdv": 83039562.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Tether Gold Tokens",
+"symbol": "XAUT0",
+"mcap": 79385132.0,
+"vol": 8968401.0,
+"tvl": 0.0,
+"fdv": 79385132.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "HOME",
+"symbol": "HOME",
+"mcap": 77917367.0,
+"vol": 18066057.0,
+"tvl": 0.0,
+"fdv": 226449117.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Dog (Bitcoin)",
+"symbol": "DOG",
+"mcap": 76940858.0,
+"vol": 2395544.0,
+"tvl": 0.0,
+"fdv": 76940858.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "USDu",
+"symbol": "USDU",
+"mcap": 76260433.0,
+"vol": 77904.0,
+"tvl": 0.0,
+"fdv": 76260433.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "deBridge",
+"symbol": "DBR",
+"mcap": 75347643.0,
+"vol": 3929136.0,
+"tvl": 0.0,
+"fdv": 159582348.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Threshold Network",
+"symbol": "T",
+"mcap": 73779094.0,
+"vol": 3872532.0,
+"tvl": 0.0,
+"fdv": 73779094.0,
+"liquidity_dex": 0.0
+}
+]
+},
+{
+"id": 1,
+"size": 5,
+"avg_mcap": 107286627.0,
+"tokens": [
+{
+"name": "Raydium",
+"symbol": "RAY",
+"mcap": 160338333.0,
+"vol": 19215711.0,
+"tvl": 1003453483.5578521,
+"fdv": 331178894.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Jito",
+"symbol": "JTO",
+"mcap": 115809632.0,
+"vol": 9182627.0,
+"tvl": 1107164180.107027,
+"fdv": 259833005.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Wormhole",
+"symbol": "W",
+"mcap": 100809799.0,
+"vol": 13453509.0,
+"tvl": 1328137760.9801092,
+"fdv": 182336199.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Meteora",
+"symbol": "MET",
+"mcap": 81020397.0,
+"vol": 8761899.0,
+"tvl": 406865466.39836234,
+"fdv": 159559862.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Kamino",
+"symbol": "KMNO",
+"mcap": 78454972.0,
+"vol": 4361395.0,
+"tvl": 2074977052.4087255,
+"fdv": 190969957.0,
+"liquidity_dex": 0.0
+}
+]
+},
+{
+"id": 3,
+"size": 3,
+"avg_mcap": 104969718.0,
+"tokens": [
+{
+"name": "The Vault Staked SOL",
+"symbol": "VSOL",
+"mcap": 106894372.0,
+"vol": 4510.13,
+"tvl": 0.0,
+"fdv": 106897494.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "JPool Staked SOL",
+"symbol": "JSOL",
+"mcap": 106828038.0,
+"vol": 6173.53,
+"tvl": 0.0,
+"fdv": 106828038.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "WrappedM by M0",
+"symbol": "WM",
+"mcap": 101186744.0,
+"vol": 757.57,
+"tvl": 0.0,
+"fdv": 101186744.0,
+"liquidity_dex": 0.0
+}
+]
+},
+{
+"id": 2,
+"size": 6,
+"avg_mcap": 100702826.0,
+"tokens": [
+{
+"name": "Apollo Diversified Credit Securitize Fund",
+"symbol": "ACRED",
+"mcap": 131157776.0,
+"vol": 0.0,
+"tvl": 0.0,
+"fdv": 131157776.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Bedrock BTC",
+"symbol": "BRBTC",
+"mcap": 127856127.0,
+"vol": 0.0,
+"tvl": 0.0,
+"fdv": 127856127.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Wrapped Savings rUSD",
+"symbol": "WSRUSD",
+"mcap": 96036522.0,
+"vol": 17.9,
+"tvl": 0.0,
+"fdv": 160423998.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Solv Protocol Staked BTC",
+"symbol": "XSOLVBTC",
+"mcap": 89666992.0,
+"vol": 35.04,
+"tvl": 0.0,
+"fdv": 89666992.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "Swop",
+"symbol": "SWOP",
+"mcap": 82172293.0,
+"vol": 4.49,
+"tvl": 0.0,
+"fdv": 82172293.0,
+"liquidity_dex": 0.0
+},
+{
+"name": "VanEck Treasury Fund",
+"symbol": "VBILL",
+"mcap": 77327244.0,
+"vol": 0.0,
+"tvl": 0.0,
+"fdv": 77327244.0,
+"liquidity_dex": 0.0
+}
+]
+}
+],
+"prep_stats": {
+"n_raw": 100,
+"n_dedup": 100,
+"n_after_missing": 100,
+"n_after_outliers": 100
+},
+"quality": {
+"silhouette_score": 0.3671,
+"calinski_harabasz": 35.08,
+"davies_bouldin": 0.5078
+},
+"features_used": [
+"log1p(MCap)",
+"log1p(Vol24h)",
+"log1p(TVL)"
+],
+"_cached_at": 1773103197.1109283
+}
